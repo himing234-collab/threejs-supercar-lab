@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+import { writeFileSync } from 'node:fs';
+const b = await chromium.launch({ args: ['--use-angle=default','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport:{width:1440,height:900} });
+await p.goto('http://127.0.0.1:5173/?nointro', { waitUntil:'domcontentloaded' });
+await p.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:180000});
+const cfg = await p.evaluate(()=>window.__F8_LAB__.cine.config());
+writeFileSync('public/_cmp/cine/shots.json', cfg);
+console.log('bytes', cfg.length, 'shots', Object.keys(JSON.parse(cfg)).length);
+await b.close();

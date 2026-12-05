@@ -1,0 +1,18 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ args: ['--use-angle=default','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport:{width:1440,height:900} });
+await p.goto('http://127.0.0.1:4173/?nointro', { waitUntil:'domcontentloaded' });
+await p.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:180000});
+await p.waitForTimeout(1000);
+await p.evaluate(()=>window.__CAR__().setDoor('right', true));
+await p.evaluate(()=>document.querySelector('[data-view="side"]').click());
+await p.waitForTimeout(2000);
+await p.screenshot({ path:'public/_cmp/door-side.png' });
+await p.evaluate(()=>window.__CAR__().setDoor('right', false));
+await p.evaluate(()=>document.querySelector('[data-view="front"]').click());
+await p.waitForTimeout(2000);
+await p.evaluate(()=>window.__CAR__().setDoor('left', true));
+await p.waitForTimeout(1200);
+await p.screenshot({ path:'public/_cmp/door-front.png' });
+console.log(JSON.stringify(await p.evaluate(()=>window.__CAR__().getState().doorsOpen)));
+await b.close();

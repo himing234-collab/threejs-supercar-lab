@@ -1,25 +1,74 @@
 # Dependencies and build output
-**/node_modules/
-**/dist/
-**/.vite/
-**/.cache/
-**/coverage/
-**/playwright-report/
-**/test-results/
-# Secrets and local settings
+node_modules/
+dist/
+.vite/
+
+# Local WorkBuddy data (do not publish)
+.workbuddy/
+.workbuddy-ai/
+会话记录/
+.v16out
+
+# Temporary QA captures and comparison videos (very large)
+public/_cmp/
+probe-shots/
+director-shots/
+lights-shots/
+feature-shots/
+lights-gallery/
+cover-shots/
+output/
+_v12test/
+
+# Historical snapshots not shipped in the GitHub repo (kept locally)
+versions/*
+!versions/README.md
+!versions/v15-reel/
+!versions/v15-reel/**
+!versions/v16-running-horse/
+!versions/v16-running-horse/**
+
+# Root-level debug screenshots; curated preview lives in docs/
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+
+# Local probe dumps and logs
+/probe-*.json
+*.log
+npm-debug.log*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Secrets and local settings (from repository publishing policy)
 .env
 .env.*
 !.env.example
 *.pem
 *.key
-# Local log, cache, and scratch artifacts
-*.log
-.DS_Store
-Thumbs.db
 *.tmp
-# License-sensitive third-party assets: review before tracking
-**/assets-src/*.glb
-**/public/models/*.glb
-**/public/env/*.hdr
-**/references/**/*.png
-**/references/**/*.jpg
+**/.cache/
+**/coverage/
+**/playwright-report/
+**/test-results/
+
+# Third-party / binary runtime assets excluded by the repository asset audit
+# Source and documents are published; rights-cleared assets must be supplied separately.
+*.glb
+*.hdr
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.wasm
+*.mp4
+*.webm
+**/public/draco/*
+!**/public/draco/.gitkeep
