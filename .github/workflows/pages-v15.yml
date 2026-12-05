@@ -1,0 +1,66 @@
+name: Publish v15 showcase to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages-v15
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: versions/v15-reel
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate licensed runtime assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for asset in \
+            public/models/ferrari_458.glb \
+            public/models/ferrari_ao.png \
+            public/draco/draco_wasm_wrapper.js \
+            public/draco/draco_decoder.wasm; do
+            if [[ ! -s "$asset" ]]; then
+              echo "::error::Missing rights-cleared asset: $asset. No incomplete showcase will be deployed."
+              exit 1
+            fi
+          done
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: versions/v15-reel/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build v15 for repository subpath
+        run: npm run build -- --base=/threejs-supercar-lab/
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: versions/v15-reel/dist
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
