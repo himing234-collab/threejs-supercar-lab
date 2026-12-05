@@ -1,0 +1,36 @@
+name: Verify v15 source build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'versions/v15-reel/**'
+      - '.github/workflows/v15-build-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: versions/v15-reel
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: versions/v15-reel/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build source for GitHub Pages subpath
+        run: npm run build -- --base=/threejs-supercar-lab/
+      - name: Report limitation
+        run: |
+          echo "Source build completed. This is NOT a WebGL runtime validation."
+          echo "Ferrari GLB, AO and Draco assets must pass license and load checks before deployment."
