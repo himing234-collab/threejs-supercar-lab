@@ -1,0 +1,25 @@
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/.vite/
+**/.cache/
+**/coverage/
+**/playwright-report/
+**/test-results/
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Local log, cache, and scratch artifacts
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+# License-sensitive third-party assets: review before tracking
+**/assets-src/*.glb
+**/public/models/*.glb
+**/public/env/*.hdr
+**/references/**/*.png
+**/references/**/*.jpg
