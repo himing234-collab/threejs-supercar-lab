@@ -442,16 +442,16 @@ function categoryForName(name = '', parentName = '') {
 }
 
 export async function loadCar(onProgress = () => {}) {
-  const draco = new DRACOLoader().setDecoderPath('/draco/').setWorkerLimit(2);
+  const draco = new DRACOLoader().setDecoderPath(`${import.meta.env.BASE_URL}draco/`).setWorkerLimit(2);
   const loader = new GLTFLoader().setDRACOLoader(draco);
   const textureLoader = new THREE.TextureLoader();
-  const ao = await textureLoader.loadAsync('/models/ferrari_ao.png');
+  const ao = await textureLoader.loadAsync(`${import.meta.env.BASE_URL}models/ferrari_ao.png`);
   ao.flipY = false;
   ao.channel = 0;
   ao.colorSpace = THREE.NoColorSpace;
 
   const gltf = await new Promise((resolve, reject) => {
-    loader.load('/models/ferrari_458.glb', resolve, (event) => {
+    loader.load(`${import.meta.env.BASE_URL}models/ferrari_458.glb`, resolve, (event) => {
       const ratio = event.total ? event.loaded / event.total : Math.min(0.95, event.loaded / 1681572);
       onProgress(ratio);
     }, reject);
